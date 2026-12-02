@@ -53,8 +53,8 @@
 | E0085-AAA | GET | /jobs/ws | - | 1 | ws_jobs | 48 B | 2026-11-20 05:02:39 | 2026-11-20 05:02:39 |
 | E0007-AAA | GET | /list-view | - | 1 | list_view | 48 B | 2026-11-20 05:02:21 | 2026-11-20 05:02:21 |
 | E0093-AAA | GET | /logs | - | 1 | get_logs | 48 B | 2026-11-20 05:02:40 | 2026-11-20 05:02:40 |
-| E0043-AAA | GET | /purge_audit_report | - | 1 | get_purge_audit_report | 48 B | 2026-11-20 05:02:29 | 2026-11-20 05:02:29 |
-| E0044-AAA | POST | /purge_orphaned | - | 1 | execute_purge_orphaned | 48 B | 2026-11-20 05:02:29 | 2026-11-20 05:02:29 |
+| E0043-AAA | GET | /purge_audit_report | - | 1 | Reads temp/audit.json if present, or scans globalEQPData and edms.db (endpoints and bookmarks) to list unreferenced disk folders and unbookmarked endpoints without deleting anything (get_purge_audit_report) | 48 B | 2026-11-20 05:02:29 | 2026-11-20 05:02:29 |
+| E0044-AAA | POST | /purge_orphaned | - | 1 | Reads temp/audit.json or generates it, deletes listed orphaned EID folders from globalEQPData and unbookmarked rows from endpoints and tags in edms.db, then removes temp/audit.json (execute_purge_orphaned) | 48 B | 2026-11-20 05:02:29 | 2026-11-20 05:02:29 |
 | E0079-AAA | GET | /repo/:collection/:filename/export | - | 1 | export_collection | 48 B | 2026-11-20 05:02:37 | 2026-11-20 05:02:37 |
 | E0080-AAA | POST | /repo/:collection/:filename/import | - | 1 | import_collection | 48 B | 2026-11-20 05:02:37 | 2026-11-20 05:02:37 |
 | E0081-AAA | POST | /reports/:endpoint_id/export | - | 1 | export_eqp_report | 48 B | 2026-11-20 05:02:37 | 2026-11-20 05:02:38 |

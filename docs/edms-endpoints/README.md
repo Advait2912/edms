@@ -45,3 +45,13 @@ Run against a scratch server with an empty storage folder, on the code in
 
 All 134 listed routes were requested on the running server, and none was
 answered as "no such route" (404 without a body) or "wrong method" (405).
+
+## Purge and audit endpoints
+
+Two routes handle orphaned EID cleanup across `storage/globalEQPData/` and `edms.db`:
+
+`GET /purge_audit_report` checks `<storage_root>/temp/audit.json` and returns it if it exists. Otherwise it opens `edms.db` read-only, compares `endpoints` and `bookmarks` against the folders in `storage/globalEQPData/`, writes the diff to `temp/audit.json`, and returns that report. Nothing is deleted.
+
+`POST /purge_orphaned` reads `temp/audit.json` (or generates it if missing) and runs `execute_purge`. It deletes each listed `orphaned_disk_eids` folder from `storage/globalEQPData/`, deletes each `orphaned_db_endpoints` id from `tags` and `endpoints` in `edms.db` inside a single transaction, and removes `temp/audit.json` so the next audit starts fresh.
+
+Relevant tags for these endpoints: `read-only-audit`, `destructive-purge`, `eqp-cleanup`, `temp-cache`.
